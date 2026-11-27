@@ -179,8 +179,11 @@ input[type="number"] { font-family: var(--num); font-size: 19px; font-variant-nu
 
 /* Timer */
 .t-top { display: flex; align-items: center; gap: 8px; }
-.t-top .title { flex: 1 1 auto; min-width: 0; font-weight: 700; font-size: 17px; overflow-wrap: anywhere; }
-.icon-btn { min-width: 44px; height: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 600; font-size: 14px; }
+.t-top .title { flex: 1 1 auto; min-width: 0; font-weight: 700; font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+.icon-btn { flex: 0 0 auto; min-width: 44px; height: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 600; font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
+.icon-btn.snd { width: 44px; padding: 0; color: var(--water); }
+.icon-btn.snd[aria-pressed="false"] { color: var(--muted); }
+.icon-btn svg { display: block; }
 .t-grid { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .t-main, .t-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .clock { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
@@ -207,6 +210,13 @@ input[type="number"] { font-family: var(--num); font-size: 19px; font-variant-nu
 .now .main.text { font-family: var(--text); font-size: clamp(26px, 8vw, 34px); line-height: 1.2; }
 .now .sub { font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
 .now.idle { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); }
+.now.idle .kick { color: var(--muted); }
+.now.idle .main.text { font-size: clamp(20px, 6vw, 26px); line-height: 1.25; }
+.now.idle .sub { font-size: 15px; font-weight: 500; color: var(--muted); }
+.now .main[hidden] { display: none; }
+.now .sub .fact { display: flex; gap: 10px; align-items: baseline; font-size: 17px; line-height: 1.6; }
+.now .sub .fact span { flex: 0 0 4em; color: var(--muted); font-size: 14px; }
+.now .sub .fact b { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
 .next { background: var(--surface); border: 2px solid var(--line); flex-direction: row; align-items: center; gap: 12px; }
 .next .body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .next .kick { color: var(--muted); }
@@ -410,7 +420,7 @@ input[type="number"] { font-family: var(--num); font-size: 19px; font-variant-nu
     <div class="t-top">
       <button class="icon-btn" id="t-back" type="button">← 목록</button>
       <div class="title" id="t-title"></div>
-      <button class="icon-btn" id="t-sound" type="button" aria-pressed="true">소리 켬</button>
+      <button class="icon-btn snd" id="t-sound" type="button" aria-pressed="true" aria-label="소리 켜짐"></button>
     </div>
     <div class="t-grid">
       <div class="t-main">
@@ -442,7 +452,7 @@ input[type="number"] { font-family: var(--num); font-size: 19px; font-variant-nu
   </section>
 </div>
 
-<script>window.DRIP_BUILTIN = [{"id":"rmwswper3yvtl","name":"하리오 스위치 워터 퍼스트 레시피 (HOT)","temp":"HOT","dose":10,"note":"하리오 스위치, 분쇄도 C40 21클릭(평소보다 약 10% 곱게), 물 온도 95℃, 물 160g(비율 1:16), 교반 시 미분이 필터의 물 높이 부근에 붙어 바닥에 덜 쌓임(원문 설명)","prepSec":10,"endSec":110,"order":1795416631023,"pours":[{"at":0,"note":"스위치 닫힘, 뜨거운 물 160g을 먼저 붓기","water":160},{"at":10,"note":"스위치 닫힘, 원두 10g을 넣자마자 저어 골고루 적시기","water":0},{"at":70,"note":"스위치 열림, 1분 침지 후 스위치 열기","water":0},{"at":100,"note":"스위치 열림, 약 30초간 배출하면 완성","water":0}]},{"id":"rmwswpjbw9959","name":"하리오 네오 스위치 레시피 (ICE)","temp":"ICE","dose":20,"note":"분쇄도 C40 25클릭, 물 온도 93℃, 물 200g (비율 1:10), 서버에 얼음 100g, 하리오 네오 + 스위치","prepSec":10,"endSec":140,"order":1795416636956,"pours":[{"at":0,"note":"50g 붓기, 스위치 닫힘","water":50},{"at":30,"note":"스위치 열림, 10초간 배수","water":0},{"at":40,"note":"스위치 닫힘, 50g 붓기","water":50},{"at":70,"note":"스위치 열림 상태에서 50g 붓기","water":50},{"at":100,"note":"스위치 열림 상태에서 50g 붓기","water":50}]},{"id":"rmwswpnf4nnob","name":"포비 챔피언 스위치 하이브리드 레시피 (ICE)","temp":"ICE","dose":20,"note":"분쇄도 코만단테 C40 23~24클릭, 물 온도 95℃, 물 200g(비율 약 1:15), 서버에 얼음 100g, 더 진하게는 원두 22g(나머지 동일), 하리오 스위치 사용","prepSec":10,"endSec":170,"order":1795416642256,"pours":[{"at":0,"note":"스위치 닫힘, 50g 붓고 가볍게 스월 1회","water":50},{"at":40,"note":"스위치 열고 120g까지 천천히 붓기","water":70},{"at":75,"note":"거의 빠지면(1:15 전후) 스위치 닫고 200g까지 붓기","water":80},{"at":115,"note":"스위치 열기(1:55~2:00)","water":0}]},{"id":"rmwswq0zjxqkd","name":"약배전 3 푸어 레시피 (ICE)","temp":"ICE","dose":20,"note":"아이스, 뜸 + 서클 푸어 + 센터 푸어, 약배전 기준. 분쇄도 C40 19~20클릭, 물 온도 93℃, 물 200g (비율 1:10). 473ml 얼음이 녹지 않는 잔에 얼음을 가득 부어서 마심(원문). 얼음 양(g)은 명시되지 않음.","prepSec":10,"endSec":150,"order":1795416659839,"pours":[{"at":0,"note":"뜸들이기 40g","water":40},{"at":40,"note":"1차 추출 80g 서클 푸어, 부은 뒤 빠르게 드리퍼를 흔들어 교반","water":80},{"at":80,"note":"2차 추출 80g 센터 푸어","water":80}]},{"id":"rmwswqaomm94f","name":"테츠 카츠야 텐푸어 레시피 (HOT)","temp":"HOT","dose":20,"note":"분쇄도 C40 40~45클릭(프렌치프레스급으로 아주 굵게), 물 온도 95~96℃(아주 뜨거운 물), 물 300g(비율 1:15)","prepSec":10,"endSec":210,"order":1795416672406,"pours":[{"at":0,"note":"30g 뜸들이기 (30초)","water":30},{"at":30,"note":"30g 붓기, 여기서부터 15초 간격","water":30},{"at":45,"note":"30g 붓기","water":30},{"at":60,"note":"30g 붓기","water":30},{"at":75,"note":"30g 붓기","water":30},{"at":90,"note":"30g 붓기","water":30},{"at":105,"note":"30g 붓기","water":30},{"at":120,"note":"30g 붓기","water":30},{"at":135,"note":"30g 붓기","water":30},{"at":150,"note":"30g 붓기 (마지막 푸어)","water":30}]},{"id":"rmwswqhjd2lu5","name":"10G 레시피 (HOT)","temp":"HOT","dose":10,"note":"분쇄도 C40 21클릭(평소보다 3~4클릭 곱게), 물 온도 93℃, 물 150g(비율 1:15, 수율 약 145ml), 드리퍼 종류는 캡처에 없음","prepSec":10,"endSec":120,"order":1795416681289,"pours":[{"at":0,"note":"30g 천천히, 베드를 골고루 적시기","water":30},{"at":30,"note":"60g 동전 크기 범위로 베드를 골고루 적시며 천천히 푸어","water":60},{"at":60,"note":"60g 강하게 푸어해서 교반 일으키기","water":60}]},{"id":"rmwswqt7rv3t5","name":"2026 KBrC 우승 (박준성) 레시피 (HOT)","temp":"HOT","dose":15,"note":"분쇄도 C40 28클릭, 물 온도 95℃ → 80℃ (1:10 푸어부터 80℃), 물 210g (비율 1:14), 하리오 스위치, 침지 → 투과 → 저온 침지","prepSec":10,"endSec":130,"order":1795416696423,"pours":[{"at":0,"note":"95℃ 60g 붓기, 스위치 닫힘 (침지)","water":60},{"at":30,"note":"95℃ 90g 붓기, 스위치 열림 (투과)","water":90},{"at":70,"note":"80℃ 60g 붓기, 스위치 닫힘 (침지). 붓기 전 포트에 상온수를 약간 넣어 80℃로 낮춤","water":60},{"at":100,"note":"스위치 열고 최종 배출 (스위치 열림)","water":0}]},{"id":"rmwswqvpknblv","name":"2021 WBrC 챔피언 맷 윈턴 5 푸어 레시피 (V60, HOT)","temp":"HOT","dose":20,"note":"분쇄도 C40 30클릭, 물 300g(비율 1:15), 물 온도 93℃ → 88℃(4번째 푸어부터 88℃), 하리오 V60","prepSec":10,"endSec":160,"order":1795416699656,"pours":[{"at":0,"note":"93℃ 50g 뜸","water":50},{"at":35,"note":"93℃ 70g","water":70},{"at":65,"note":"93℃ 60g","water":60},{"at":95,"note":"포트에 아주 소량의 상온수를 넣어 88℃로 낮춘 뒤 88℃ 60g","water":60},{"at":125,"note":"88℃ 60g","water":60}]},{"id":"rmwsws7r7gztf","name":"오리가미 핀 15g 레시피 (ICE)","temp":"ICE","dose":15,"note":"분쇄도 C40 21클릭, 물 온도 93℃, 총 물 150g, 서버 얼음 75~80g (합쳐서 약 1:15), 오리가미 드리퍼, 푸어 횟수를 줄이고 넉넉하게 부어 빠르게 추출","prepSec":10,"endSec":100,"order":1795416761923,"pours":[{"at":0,"note":"30g 붓기","water":30},{"at":30,"note":"70g 붓기","water":70},{"at":60,"note":"50g 붓기","water":50}]},{"id":"rmwswsci1te6z","name":"오리가미 핀 15g 레시피 (HOT)","temp":"HOT","dose":15,"note":"분쇄도 C40 21클릭, 물 온도 93℃, 물 230g(비율 약 1:15), 드리퍼 오리가미 핀, 아주 뜨거운 물로 잔이 가득 찰 만큼 린싱해 충분히 예열","prepSec":10,"endSec":120,"order":1795416768073,"pours":[{"at":0,"note":"첫 30g","water":30},{"at":30,"note":"100g 추가","water":100},{"at":60,"note":"100g 추가","water":100}]},{"id":"rmwswswsme2rw","name":"하리오 V60 대용량 레시피 (ICE) 60g","temp":"ICE","dose":60,"note":"하리오 V60 02, 분쇄도 C40 30클릭(막힘을 줄이려고 굵게), 물 온도 약 95~96℃, 물 600g(비율 1:10, 원액 약 520mL), 얼음 가득 담긴 컵 여러 개에 뜨거운 원액을 나눠 부어 희석(대략 1:15 비율, 원문)","prepSec":10,"endSec":190,"order":1795416794374,"pours":[{"at":0,"note":"1차 120g","water":120},{"at":40,"note":"2차 180g","water":180},{"at":80,"note":"3차 150g","water":150},{"at":120,"note":"4차 150g","water":150},{"at":180,"note":"추출 종료","water":0}]}];</script>
+<script>window.DRIP_BUILTIN = [{"id":"rmwswper3yvtl","name":"하리오 스위치 워터 퍼스트 레시피 (HOT)","temp":"HOT","dose":10,"note":"하리오 스위치, 분쇄도 C40 21클릭(평소보다 약 10% 곱게), 물 온도 95℃, 물 160g(비율 1:16), 교반 시 미분이 필터의 물 높이 부근에 붙어 바닥에 덜 쌓임(원문 설명)","prepSec":10,"endSec":110,"order":1795416631023,"pours":[{"at":0,"note":"스위치 닫힘, 뜨거운 물 160g을 먼저 붓기","water":160},{"at":10,"note":"스위치 닫힘, 원두 10g을 넣자마자 저어 골고루 적시기","water":0},{"at":70,"note":"스위치 열림, 1분 침지 후 스위치 열기","water":0},{"at":100,"note":"스위치 열림, 약 30초간 배출하면 완성","water":0}]},{"id":"rmwswpjbw9959","name":"하리오 네오 스위치 레시피 (ICE)","temp":"ICE","dose":20,"note":"분쇄도 C40 25클릭, 물 온도 93℃, 물 200g (비율 1:10), 서버에 얼음 100g, 하리오 네오 + 스위치","prepSec":10,"endSec":140,"order":1795416636956,"pours":[{"at":0,"note":"50g 붓기, 스위치 닫힘","water":50},{"at":30,"note":"스위치 열림, 10초간 배수","water":0},{"at":40,"note":"스위치 닫힘, 50g 붓기","water":50},{"at":70,"note":"스위치 열림 상태에서 50g 붓기","water":50},{"at":100,"note":"스위치 열림 상태에서 50g 붓기","water":50}]},{"id":"rmwswpnf4nnob","name":"포비 챔피언 스위치 하이브리드 레시피 (ICE)","temp":"ICE","dose":20,"note":"분쇄도 코만단테 C40 23~24클릭, 물 온도 95℃, 물 200g(비율 약 1:15), 서버에 얼음 100g, 더 진하게는 원두 22g(나머지 동일), 하리오 스위치 사용","prepSec":10,"endSec":170,"order":1795416642256,"pours":[{"at":0,"note":"스위치 닫힘, 50g 붓고 가볍게 스월 1회","water":50},{"at":40,"note":"스위치 열고 120g까지 천천히 붓기","water":70},{"at":75,"note":"거의 빠지면(1:15 전후) 스위치 닫고 200g까지 붓기","water":80},{"at":115,"note":"스위치 열기(1:55~2:00)","water":0}]},{"id":"rmwswq0zjxqkd","name":"약배전 3 푸어 레시피 (ICE)","temp":"ICE","dose":20,"note":"아이스, 뜸 + 서클 푸어 + 센터 푸어, 약배전 기준. 분쇄도 C40 19~20클릭, 물 온도 93℃, 물 200g (비율 1:10). 473ml 얼음이 녹지 않는 잔에 얼음을 가득 부어서 마심(원문). 얼음 양(g)은 명시되지 않음.","prepSec":10,"endSec":150,"order":1795416659839,"pours":[{"at":0,"note":"뜸들이기 40g","water":40},{"at":40,"note":"1차 추출 80g 서클 푸어, 부은 뒤 빠르게 드리퍼를 흔들어 교반","water":80},{"at":80,"note":"2차 추출 80g 센터 푸어","water":80}]},{"id":"rmwswqaomm94f","name":"테츠 카츠야 텐푸어 레시피 (HOT)","temp":"HOT","dose":20,"note":"분쇄도 C40 40~45클릭(프렌치프레스급으로 아주 굵게), 물 온도 95~96℃(아주 뜨거운 물), 물 300g(비율 1:15)","prepSec":10,"endSec":210,"order":1795416672406,"pours":[{"at":0,"note":"30g 뜸들이기 (30초)","water":30},{"at":30,"note":"30g 붓기, 여기서부터 15초 간격","water":30},{"at":45,"note":"30g 붓기","water":30},{"at":60,"note":"30g 붓기","water":30},{"at":75,"note":"30g 붓기","water":30},{"at":90,"note":"30g 붓기","water":30},{"at":105,"note":"30g 붓기","water":30},{"at":120,"note":"30g 붓기","water":30},{"at":135,"note":"30g 붓기","water":30},{"at":150,"note":"30g 붓기 (마지막 푸어)","water":30}]},{"id":"rmwswqhjd2lu5","name":"10G 레시피 (HOT)","temp":"HOT","dose":10,"note":"분쇄도 C40 21클릭(평소보다 3~4클릭 곱게), 물 온도 93℃, 물 150g(비율 1:15, 수율 약 145ml), 드리퍼 종류는 캡처에 없음","prepSec":10,"endSec":120,"order":1795416681289,"pours":[{"at":0,"note":"30g 천천히, 베드를 골고루 적시기","water":30},{"at":30,"note":"60g 동전 크기 범위로 베드를 골고루 적시며 천천히 푸어","water":60},{"at":60,"note":"60g 강하게 푸어해서 교반 일으키기","water":60}]},{"id":"rmwswqt7rv3t5","name":"2026 KBrC 우승 (박준성) 레시피 (HOT)","temp":"HOT","dose":15,"note":"분쇄도 C40 28클릭, 물 온도 95℃ → 80℃ (1:10 푸어부터 80℃), 물 210g (비율 1:14), 하리오 스위치, 침지 → 투과 → 저온 침지","prepSec":10,"endSec":130,"order":1795416696423,"pours":[{"at":0,"note":"95℃ 60g 붓기, 스위치 닫힘 (침지)","water":60},{"at":30,"note":"95℃ 90g 붓기, 스위치 열림 (투과)","water":90},{"at":70,"note":"80℃ 60g 붓기, 스위치 닫힘 (침지). 붓기 전 포트에 상온수를 약간 넣어 80℃로 낮춤","water":60},{"at":100,"note":"스위치 열고 최종 배출 (스위치 열림)","water":0}]},{"id":"rmwswqvpknblv","name":"2021 WBrC 챔피언 맷 윈턴 5 푸어 레시피 (V60, HOT)","temp":"HOT","dose":20,"note":"분쇄도 C40 30클릭, 물 300g(비율 1:15), 물 온도 93℃ → 88℃(4번째 푸어부터 88℃), 하리오 V60","prepSec":10,"endSec":160,"order":1795416699656,"pours":[{"at":0,"note":"93℃ 50g 뜸","water":50},{"at":35,"note":"93℃ 70g","water":70},{"at":65,"note":"93℃ 60g","water":60},{"at":95,"note":"포트에 아주 소량의 상온수를 넣어 88℃로 낮춘 뒤 88℃ 60g","water":60},{"at":125,"note":"88℃ 60g","water":60}]},{"id":"rmwsws7r7gztf","name":"오리가미 핀 15g 레시피 (ICE)","temp":"ICE","dose":15,"note":"분쇄도 C40 21클릭, 물 온도 93℃, 총 물 150g, 서버 얼음 75~80g (합쳐서 약 1:15), 오리가미 드리퍼, 푸어 횟수를 줄이고 넉넉하게 부어 빠르게 추출","prepSec":10,"endSec":100,"order":1795416761923,"pours":[{"at":0,"note":"30g 붓기","water":30},{"at":30,"note":"70g 붓기","water":70},{"at":60,"note":"50g 붓기","water":50}]},{"id":"rmwswsci1te6z","name":"오리가미 핀 15g 레시피 (HOT)","temp":"HOT","dose":15,"note":"분쇄도 C40 21클릭, 물 온도 93℃, 물 230g(비율 약 1:15), 드리퍼 오리가미 핀, 아주 뜨거운 물로 잔이 가득 찰 만큼 린싱해 충분히 예열","prepSec":10,"endSec":120,"order":1795416768073,"pours":[{"at":0,"note":"첫 30g","water":30},{"at":30,"note":"100g 추가","water":100},{"at":60,"note":"100g 추가","water":100}]},{"id":"rmwswswsme2rw","name":"하리오 V60 대용량 레시피 (ICE) 60g","temp":"ICE","dose":60,"note":"하리오 V60 02, 분쇄도 C40 30클릭(막힘을 줄이려고 굵게), 물 온도 약 95~96℃, 물 600g(비율 1:10, 원액 약 520mL), 얼음 가득 담긴 컵 여러 개에 뜨거운 원액을 나눠 부어 희석(대략 1:15 비율, 원문)","prepSec":10,"endSec":190,"order":1795416794374,"pours":[{"at":0,"note":"1차 120g","water":120},{"at":40,"note":"2차 180g","water":180},{"at":80,"note":"3차 150g","water":150},{"at":120,"note":"4차 150g","water":150},{"at":180,"note":"추출 종료","water":0}]},{"id":"rmx2k5g1sw5ic","name":"하리오 스위치 5g 레시피 (ICE)","temp":"ICE","dose":5,"note":"하리오 스위치, 분쇄도 코만단테 C40 23클릭, 물 온도 93℃, 물 55g, 드리퍼·서버·티스푼까지 충분히 예열, 추출 종료는 3:30~4:00, 작은 얼음잔에 부어 완성","prepSec":10,"endSec":210,"order":1795759098000,"pours":[{"at":0,"note":"스위치 닫고 15g 주수, 앞뒤좌우·원형으로 총 5번 저어주기","water":15},{"at":10,"note":"스위치 열기","water":0},{"at":30,"note":"낙차를 높여 40g 주수","water":40},{"at":90,"note":"물이 충분히 빠지면 스위치를 닫고 추출액을 다시 부어주기","water":0},{"at":120,"note":"스위치 열고 최종 배출","water":0}]}];</script>
 <script>
 (() => {
   'use strict';
@@ -1060,6 +1070,23 @@ input[type="number"] { font-family: var(--num); font-size: 19px; font-variant-nu
     paint();
   }
 
+  // pull the grind and water-temperature phrases out of the free-text prep note
+  function prepFacts(note) {
+    const segs = String(note || '').replace(/[(（][^)）]*[)）]/g, '').split(/[,，·;\n]|\.(?=\s|$)/).map(s => s.trim()).filter(Boolean);
+    const grind = segs.find(s => /분쇄|그라인|클릭|grind/i.test(s)) || '';
+    const temp = segs.find(s => s !== grind && /온도|℃|°c|\d\s*도(?![가-힣])/i.test(s)) || '';
+    return {
+      grind: grind.replace(/^분쇄도?\s*[:：]?\s*/, '') || grind,
+      temp: temp.replace(/^물?\s*온도\s*[:：]?\s*/, '').replace(/^물\s+/, '') || temp
+    };
+  }
+  // shorten a pour memo for the timer cards: the big number already shows the amount
+  function shortMemo(note) {
+    const parts = String(note || '').split(/\s*[,，]\s*/)
+      .map(c => c.replace(/^\+?\d+(?:\.\d+)?\s*g\s+/i, '').replace(/\s*[(（]\s*\d+\s*(?:초|분|s|sec|min)\s*[)）]\s*$/i, '').trim())
+      .filter(c => c && !/^(붓기|추가|푸어)$/.test(c));
+    return parts.length ? parts.join(', ') : String(note || '');
+  }
   function setMain(node, value, unit, asText) {
     node.textContent = ''; node.classList.toggle('text', !!asText);
     node.append(value); if (unit) node.append(el('small', null, unit));
@@ -1073,6 +1100,7 @@ input[type="number"] { font-family: var(--num); font-size: 19px; font-variant-nu
     // now card
     const nowCard = $('t-now'), cur = k >= 0 && k < st.length ? st[k] : null;
     nowCard.classList.toggle('idle', !cur);
+    $('now-main').hidden = false;
     if (done) {
       $('now-kick').textContent = '추출 완료';
       setMain($('now-main'), '드리퍼를 내리세요', null, true);
@@ -1081,7 +1109,7 @@ input[type="number"] { font-family: var(--num); font-size: 19px; font-variant-nu
       if (cur.water > 0) {
         $('now-kick').textContent = '지금 · ' + (cur.i + 1) + '차 푸어링';
         setMain($('now-main'), g(cur.cum), 'g 까지');
-        $('now-sub').textContent = cur.note || ('+' + g(cur.water) + 'g 붓기'); // the memo usually states the amount already
+        $('now-sub').textContent = shortMemo(cur.note) || ('+' + g(cur.water) + 'g 붓기'); // the memo usually states the amount already
       } else {
         $('now-kick').textContent = '지금 · ' + (cur.i + 1) + '차 · 붓지 않음';
         setMain($('now-main'), cur.note || '붓지 않고 기다리기', null, true);
@@ -1089,8 +1117,14 @@ input[type="number"] { font-family: var(--num); font-size: 19px; font-variant-nu
       }
     } else {
       $('now-kick').textContent = T.phase === 'ready' ? '준비' : t < 0 ? '준비 · 곧 시작' : '대기';
-      setMain($('now-main'), '저울 영점 · 원두 ' + (T.r.dose ? g(T.r.dose) + 'g' : '확인'), null, true);
-      $('now-sub').textContent = T.r.note || '';
+      // prep card: only grind, total water and water temperature
+      const f = prepFacts(T.r.note), sub = $('now-sub');
+      $('now-main').textContent = ''; $('now-main').hidden = true;
+      sub.textContent = '';
+      [['분쇄도', f.grind], ['물', g(T.tl.total) + 'g'], ['물온도', f.temp]].forEach(([k2, v]) => {
+        if (!v) return;
+        const row = el('div', 'fact'); row.append(el('span', null, k2), el('b', null, v)); sub.append(row);
+      });
     }
     // next card
     const nextCard = $('t-next'); nextCard.hidden = done;
@@ -1103,7 +1137,7 @@ input[type="number"] { font-family: var(--num); font-size: 19px; font-variant-nu
       } else if (nx) {
         $('next-kick').textContent = '다음 · ' + (nx.i + 1) + '차 푸어링 · ' + fmt(nx.at) + ' 시작';
         setMain($('next-main'), g(nx.cum), 'g 까지');
-        $('next-sub').textContent = nx.note || ('+' + g(nx.water) + 'g 붓기');
+        $('next-sub').textContent = shortMemo(nx.note) || ('+' + g(nx.water) + 'g 붓기');
       } else {
         $('next-kick').textContent = '다음 · 추출 종료';
         setMain($('next-main'), fmt(T.tl.end), ' 에 끝');
@@ -1129,10 +1163,17 @@ input[type="number"] { font-family: var(--num); font-size: 19px; font-variant-nu
     }
   }
   $('t-back').onclick = leave;
-  $('t-sound').onclick = () => {
-    T.sound = !T.sound; const b = $('t-sound'); b.setAttribute('aria-pressed', T.sound); b.textContent = T.sound ? '소리 켬' : '소리 끔';
-    if (T.sound) beep(660, 0.1);
-  };
+  // speaker icon: waves when on, a cross (and dimmed) when off
+  const SPK = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5H7l4.5-4v13L7 14.5H3.5z" fill="currentColor"/>';
+  const SPK_ON = SPK + '<path d="M15 9a4.2 4.2 0 0 1 0 6"/><path d="M17.8 6.3a8 8 0 0 1 0 11.4"/></svg>';
+  const SPK_OFF = SPK + '<path d="M15.5 9.5l5 5"/><path d="M20.5 9.5l-5 5"/></svg>';
+  function paintSound() {
+    const b = $('t-sound'); b.setAttribute('aria-pressed', T.sound);
+    b.setAttribute('aria-label', T.sound ? '소리 켜짐 (누르면 끔)' : '소리 꺼짐 (누르면 켬)');
+    b.innerHTML = T.sound ? SPK_ON : SPK_OFF;
+  }
+  $('t-sound').onclick = () => { T.sound = !T.sound; paintSound(); if (T.sound) beep(660, 0.1); };
+  paintSound();
 
   // ---------- Boot ----------
   const local = readLocal() || [];
